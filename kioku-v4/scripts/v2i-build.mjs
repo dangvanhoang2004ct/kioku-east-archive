@@ -11,7 +11,6 @@ import { renderPages as renderUtilityPages } from '../pages/v2i-utilities/index.
 
 const siteDirectories = [
   'assets/img/v2i-photos',
-  'assets/img/v2i-worlds',
   'data/v2i',
   'features/v2i-catalogue',
   'features/v2i-utilities',
@@ -43,9 +42,6 @@ export function buildV2i(base, out, legacyPages) {
     .filter(name => /^v2i.*\.css$/.test(name))
     .map(name => `assets/${name}`);
   for (const path of [...siteDirectories, ...styles]) {
-    if (path === 'assets/img/v2i-worlds' && !readdirSync(join(base, 'assets/img')).includes('v2i-worlds')) {
-      continue;
-    }
     cpSync(join(base, path), join(out, path), { recursive: true });
   }
 
