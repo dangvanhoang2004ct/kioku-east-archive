@@ -51,6 +51,16 @@ async function home(page, baseline) {
     await canvas.press('ArrowRight');
     await toggle.click();
     assert.equal(await toggle.getAttribute('aria-pressed'), 'false');
+    const scene = page.locator('[data-dragon-scene]');
+    const water = page.locator('[data-realm-select="water"]');
+    if (await water.count()) {
+      const coral = page.locator('[data-realm-select="coral"]');
+      await coral.click();
+      assert.equal(await scene.getAttribute('data-realm-mode'), 'coral');
+      await water.click();
+      assert.equal(await scene.getAttribute('data-realm-mode'), 'water');
+      await page.locator('[data-dragon-reset]').click();
+    }
     console.log('Dragon animated, Pause, ArrowRight and Play exercised');
   } else {
     console.log('Dragon fallback only, orbit and swim unverified');

@@ -14,6 +14,10 @@ EXTRA = """series pieces news shop worlds lines line-mha-their-story line-noir-e
 line-portrait-of-pirates news-arrival-27-november news-noir-edge-in-room-two
 news-portrait-of-pirates-room-one news-their-story-last-one"""
 DRAGON = {
+    'features/shared/dragon-round35.js':
+        '642918831f0549a8e6e83066cacf81d411b28379715875e2ef01e32f62f391b7',
+    'assets/models/KIOKU-Dragon-Web.glb':
+        'c42efb186d606a3d467367f95eaa46656fa727486b53a760dbece9c80ba7fb78',
     'features/shared/dragon-glb-scene.js':
         'fefec3a7f20f2221e23c4f8b397e8a9fc37bf624aac620d7491a7e5b4d01a9df',
     'assets/models/kioku-river-guardian-v6-longform.glb':
@@ -84,7 +88,7 @@ def audit(data, baseline):
     for file, digest in DRAGON.items():
         path = ROOT / file
         check(path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest() == digest,
-              'V7 mismatch ' + file)
+              'Dragon asset mismatch ' + file)
     check(not list(ROOT.rglob('*dragon-companion*')), 'preview dragon')
     titles = {}
     for name in results:
@@ -143,6 +147,9 @@ def audit(data, baseline):
             for row in series:
                 check(row['name'].lower() in page.text.lower(), row['name'])
         if name == 'index.html':
+            check('features/shared/dragon-round35.js' in page.raw, 'Round-35 is active')
+            check(all(f'data-realm-select="{realm}"' in page.raw for realm in ('water', 'coral')),
+                  'Round-35 realm controls')
             check(not any(h.startswith(('piece-', 'set-')) for h in links), 'figure links')
             check(all(re.search('dragon|logo|wordmark|lockup|kioku-mark', a.get('src', ''))
                       for a in page.images), 'non-brand image')

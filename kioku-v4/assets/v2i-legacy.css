@@ -26,6 +26,12 @@
 .home .hero-scroll-cue:hover { color: var(--kx-gold); border-color: currentColor; }
 .home .hero .lead { color: var(--muted); }
 
+@media (max-width: 719px) {
+  .home .hero-realm-btn,
+  .home .hero-reset-btn,
+  .home .hero-dragon-hud .hero-motion-toggle { min-height: 44px; }
+}
+
 @media (max-width: 699px) {
   .catalog-card > a { grid-column: 1 / -1; }
   .compare-head { gap: 10px; }

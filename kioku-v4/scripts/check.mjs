@@ -32,7 +32,7 @@ if(home.includes('hero-owner-art'))throw Error('Duplicate static dragon card mus
 for(const marker of ['kioku-owner-dragon-texture.webp','kioku-owner-wordmark-only.svg','kioku-owner-logo-stage-still.svg']){
  if(!content('scripts/build.mjs').includes(marker))throw Error('Unbundled owner asset: '+marker);
 }
-if(!home.includes('hero-dragon-wordmark')||!home.includes('kioku-owner-logo-stage-still.svg'))throw Error('Unified animated scene or fallback missing');
+if(!home.includes('hero-dragon-wordmark')||!home.includes('kioku-dragon-round35-water-fallback.webp'))throw Error('Unified animated scene or fallback missing');
 if(!css.includes('.home .hero-dragon.is-ready .hero-dragon-wordmark'))throw Error('Unified wordmark must be part of animated stage');
 if(!home.includes('kioku-lockup-light.svg'))throw Error('Approved KIOKU header logo missing');
 const dragon=content('features/shared/dragon-scene.js');
@@ -49,8 +49,13 @@ for(const marker of ["motionToggle?.addEventListener('click'","if(paused){stop()
 if(!dragon.includes('const columns=112,rows=44'))throw Error('Refined WebGL grid resolution regression');
 
 
-if(!home.includes('features/shared/dragon-glb-scene.js')||home.includes('<script defer src="./features/shared/dragon-scene.js"></script>'))
+if(!home.includes('features/shared/dragon-round35.js')
+  || home.includes('features/shared/dragon-glb-scene.js')
+  || home.includes('features/shared/dragon-scene.js'))
   throw Error('Home must use the single volumetric GLB renderer, not old 2.5D');
+for (const realm of ['water','coral']) {
+  if (!home.includes(`data-realm-select="${realm}"`)) throw Error('Round-35 realm control missing: '+realm);
+}
 if(!home.includes('tabindex="0"')||!home.includes('arrow keys to rotate'))
   throw Error('Keyboard-accessible model orbit missing');
 const rigScene=content('features/shared/dragon-glb-scene.js');
