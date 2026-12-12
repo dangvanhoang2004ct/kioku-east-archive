@@ -1,0 +1,34 @@
+/* Preserve V7 layouts, with theme-aware controls and larger touch surfaces. */
+.page-heading h1, .article-hero h1, .detail-copy h1, .reading h2 {
+  font-family: var(--l-fd);
+  line-height: 1.2;
+  letter-spacing: -.025em;
+}
+.btn:not(.btn-ghost), .home .hero .btn { color: var(--kx-on-accent); }
+.btn-ghost, .compare-choice, .favorite, .filter-row button,
+.detail-copy .detail-actions button, .filters-side summary {
+  border-color: var(--control);
+}
+.detail-art button { color: var(--ink); background: var(--surface); }
+.favorite { width: 44px; height: 44px; }
+.compare-choice, .compare-bar .btn, .filters-side summary { min-height: 44px; }
+.filters-side summary { display: flex; align-items: center; cursor: pointer; }
+.catalog-card { padding-right: 52px; }
+.catalog-card > a { grid-area: 2 / 1; }
+.catalog-card > a:hover { color: var(--accent); }
+.catalog-card:has(:focus-visible) { scroll-margin-bottom: 160px; }
+.catalog-card :focus-visible { scroll-margin-bottom: 160px; }
+.choice-grid label:has(:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+.home .hero-stage { --focus: var(--kx-gold); }
+.home .hero-scroll-cue:hover { color: var(--kx-gold); border-color: currentColor; }
+.home .hero .lead { color: var(--muted); }
+
+@media (max-width: 699px) {
+  .catalog-card > a { grid-column: 1 / -1; }
+  .compare-head { gap: 10px; }
+  .compare-dialog-inner { padding: 14px; }
+  .compare-head button { flex-shrink: 0; }
+}
