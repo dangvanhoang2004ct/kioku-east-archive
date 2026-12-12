@@ -1,103 +1,104 @@
-# Seat 5 review at implementation handoff
+# Integrated route review · 640968e
 
-Automated static review of each rendered fixture page. The V7 column covers the separately built planning checkpoint. A dash means that route was absent there. The browser column is blocked on local execution for every route. No integrated candidate has been supplied.
+Static results come from integrated-static.log and a fresh run against the lead’s dist. Browser cells count recorded passes over scheduled scenarios. F marks failures, P marks pending scenarios. Codes refer to [reproduction and owners](integrated.md). Content owner is separate from issue owner. The corrected Work, field sizing, keyboard and font checks await the final suite.
 
-§2 and §3 cover Home, content structure, graph and image assignments. §6 covers English language metadata, price scope and piece facts. §8 covers dragon identity and count, remote asset references and restricted terms. §10 covers headings, titles, IDs, local links and image attributes. The checks in [output.py](../../kioku-v4/tests/output.py) are partial evidence for those sections. Visual finish, prose accuracy, physical photo identity and runtime behavior still require review. See [proof](proof.md) for reproduction and escalation.
+- chromium finished · 1019 passed, 15 failed, 0 pending.
+- webkit finished · 106 passed, 928 failed, 0 pending.
 
-| Route | V7 static | Fixture static | Additional scope | Owner | Browser |
+| Route | Static | Chromium | Static scope | Content owner | WebKit |
 |---|---|---|---|---|---|
-| about.html | PASS | PASS | Legacy shell and links | Lead | Blocked |
-| anime-chainsaw-man.html | — | PASS | Set membership and still markup | 2 | Blocked |
-| anime-dragon-ball.html | — | PASS | Set membership and still markup | 2 | Blocked |
-| anime-godzilla.html | — | PASS | Set membership and still markup | 2 | Blocked |
-| anime-hololive.html | — | PASS | Set membership and still markup | 2 | Blocked |
-| anime-kinnikuman.html | — | PASS | Set membership and still markup | 2 | Blocked |
-| anime-love-live-sunshine.html | — | PASS | Set membership and still markup | 2 | Blocked |
-| anime-monster-hunter.html | — | PASS | Set membership and still markup | 2 | Blocked |
-| anime-my-hero-academia.html | — | PASS | Set membership and still markup | 2 | Blocked |
-| anime-naruto.html | — | PASS | Set membership and still markup | 2 | Blocked |
-| anime-one-piece.html | — | PASS | Set membership and still markup | 2 | Blocked |
-| anime-oshi-no-ko.html | — | PASS | Set membership and still markup | 2 | Blocked |
-| anime-still-being-identified.html | — | PASS | Set membership and still markup | 2 | Blocked |
-| anime-yu-yu-hakusho.html | — | PASS | Set membership and still markup | 2 | Blocked |
-| collection.html | PASS | PASS | Legacy shell and collection anchor | 3 | Blocked |
-| condition-guide.html | PASS | PASS | Legacy shell and links | Lead | Blocked |
-| finder.html | PASS | PASS | Legacy shell and links | Lead | Blocked |
-| index.html | PASS | PASS | 13 names, brand art and V7 hashes | 2 | Blocked |
-| journal.html | PASS | PASS | Legacy shell and links | Lead | Blocked |
-| line-mha-their-story.html | — | PASS | Line links | 2 | Blocked |
-| line-noir-edge.html | — | PASS | Line links | 2 | Blocked |
-| line-portrait-of-pirates.html | — | PASS | Line links | 2 | Blocked |
-| lines.html | — | PASS | Line links | 2 | Blocked |
-| news-arrival-27-november.html | — | PASS | Note links | 3 | Blocked |
-| news-noir-edge-in-room-two.html | — | PASS | Note links | 3 | Blocked |
-| news-portrait-of-pirates-room-one.html | — | PASS | Note links | 3 | Blocked |
-| news-their-story-last-one.html | — | PASS | Note links | 3 | Blocked |
-| news.html | — | PASS | Note links | 3 | Blocked |
-| piece-ai-hoshino.html | — | PASS | Figure · ai-hoshino.jpg · tentative | 2 | Blocked |
-| piece-all-might.html | — | PASS | Figure · all-might.jpg · tentative | 2 | Blocked |
-| piece-ashuraman.html | — | PASS | Stock · ashuraman.jpg | 2 | Blocked |
-| piece-bakugo-lunge.html | — | PASS | Figure · bakugo-lunge.jpg · tentative | 2 | Blocked |
-| piece-bakugo-this-is-our-story.html | — | PASS | Stock · bakugo-lunge.jpg | 2 | Blocked |
-| piece-bakugo-ua-class-1a.html | — | PASS | Stock · bakugo-ua-class-1a.jpg | 2 | Blocked |
-| piece-buffaloman.html | — | PASS | Stock · placeholder | 2 | Blocked |
-| piece-chainsaw-man-beam.html | — | PASS | Stock · chainsaw-man-beam.jpg | 2 | Blocked |
-| piece-dia-kurosawa.html | — | PASS | Figure · dia-kurosawa.jpg · unknown | 2 | Blocked |
-| piece-gamabunta-sofubi.html | — | PASS | Stock · placeholder | 2 | Blocked |
-| piece-gamabunta.html | — | PASS | Figure · placeholder · unknown | 2 | Blocked |
-| piece-godzilla-glowing-back.html | — | PASS | Figure · placeholder · unknown | 2 | Blocked |
-| piece-godzilla-orange-back.html | — | PASS | Figure · placeholder · tentative | 2 | Blocked |
-| piece-gogeta-ssj4.html | — | PASS | Figure · gogeta-ssj4.jpg · unknown | 2 | Blocked |
-| piece-goku-ssj4.html | — | PASS | Figure · goku-ssj4.jpg · unknown | 2 | Blocked |
-| piece-horned-beast.html | — | PASS | Figure · placeholder · unknown | 2 | Blocked |
-| piece-itachi-uchiha.html | — | PASS | Figure · itachi-uchiha.jpg | 2 | Blocked |
-| piece-izuku-grey-shirt.html | — | PASS | Figure · izuku-grey-shirt.jpg · unknown | 2 | Blocked |
-| piece-izuku-running.html | — | PASS | Figure · izuku-running.jpg · tentative | 2 | Blocked |
-| piece-jiraiya-kuchiyose.html | — | PASS | Stock · placeholder | 2 | Blocked |
-| piece-kakuzu.html | — | PASS | Figure · kakuzu.jpg | 2 | Blocked |
-| piece-katsuyu.html | — | PASS | Figure · placeholder · unknown | 2 | Blocked |
-| piece-konan.html | — | PASS | Figure · konan.jpg | 2 | Blocked |
-| piece-kozuki-oden.html | — | PASS | Figure · kozuki-oden.jpg | 2 | Blocked |
-| piece-luffy-gear-5.html | — | PASS | Figure · luffy-gear-5.jpg | 2 | Blocked |
-| piece-luffy-red-shirt.html | — | PASS | Figure · luffy-red-shirt.jpg · tentative | 2 | Blocked |
-| piece-manda.html | — | PASS | Figure · placeholder · unknown | 2 | Blocked |
-| piece-nejire-hado.html | — | PASS | Figure · nejire-hado.jpg | 2 | Blocked |
-| piece-pain-deva-path.html | — | PASS | Figure · pain-deva-path.jpg | 2 | Blocked |
-| piece-red-hair-black-cat.html | — | PASS | Figure · red-hair-black-cat.jpg · unknown | 2 | Blocked |
-| piece-reze.html | — | PASS | Stock · reze.jpg | 2 | Blocked |
-| piece-roronoa-zoro.html | — | PASS | Figure · roronoa-zoro.jpg · tentative | 2 | Blocked |
-| piece-sanji.html | — | PASS | Figure · sanji.jpg · tentative | 2 | Blocked |
-| piece-sasuke-young.html | — | PASS | Figure · sasuke-young.jpg · unknown | 2 | Blocked |
-| piece-shigaraki-long-hair.html | — | PASS | Figure · shigaraki-long-hair.jpg · unknown | 2 | Blocked |
-| piece-silver-hair-seated.html | — | PASS | Figure · silver-hair-seated.jpg · tentative | 2 | Blocked |
-| piece-tigrex.html | — | PASS | Figure · placeholder · unknown | 2 | Blocked |
-| piece-toga-masterlise-stock.html | — | PASS | Stock · toga-their-story.jpg | 2 | Blocked |
-| piece-toga-their-story.html | — | PASS | Figure · toga-their-story.jpg | 2 | Blocked |
-| piece-vegeta-ssj4.html | — | PASS | Figure · vegeta-ssj4.jpg · unknown | 2 | Blocked |
-| piece-white-blue-figure.html | — | PASS | Figure · placeholder · unknown | 2 | Blocked |
-| piece-yamato.html | — | PASS | Figure · yamato.jpg | 2 | Blocked |
-| piece-you-watanabe.html | — | PASS | Figure · you-watanabe.jpg · unknown | 2 | Blocked |
-| piece-yusuke-urameshi.html | — | PASS | Stock · placeholder | 2 | Blocked |
-| pieces.html | — | PASS | 44 destinations | 2 | Blocked |
-| series.html | — | PASS | 13 anime destinations | 2 | Blocked |
-| set-chainsaw-man-shop.html | — | PASS | 2 pieces · status | 2 | Blocked |
-| set-dragon-ball-more.html | — | PASS | 3 pieces · status | 2 | Blocked |
-| set-godzilla-more.html | — | PASS | 2 pieces · status | 2 | Blocked |
-| set-hololive-more.html | — | PASS | 1 pieces · status | 2 | Blocked |
-| set-kinnikuman-shop.html | — | PASS | 2 pieces · status | 2 | Blocked |
-| set-love-live-sunshine-more.html | — | PASS | 2 pieces · status | 2 | Blocked |
-| set-mha-their-story.html | — | PASS | 3 pieces · status | 2 | Blocked |
-| set-monster-hunter-more.html | — | PASS | 1 pieces · status | 2 | Blocked |
-| set-my-hero-academia-more.html | — | PASS | 5 pieces · status | 2 | Blocked |
-| set-my-hero-academia-shop.html | — | PASS | 2 pieces · status | 2 | Blocked |
-| set-naruto-more.html | — | PASS | 4 pieces · status | 2 | Blocked |
-| set-naruto-shop.html | — | PASS | 2 pieces · status | 2 | Blocked |
-| set-noir-edge.html | — | PASS | 4 pieces · status | 2 | Blocked |
-| set-one-piece-more.html | — | PASS | 3 pieces · status | 2 | Blocked |
-| set-oshi-no-ko-more.html | — | PASS | 1 pieces · status | 2 | Blocked |
-| set-portrait-of-pirates.html | — | PASS | 3 pieces · status | 2 | Blocked |
-| set-still-being-identified-more.html | — | PASS | 3 pieces · status | 2 | Blocked |
-| set-yu-yu-hakusho-shop.html | — | PASS | 1 pieces · status | 2 | Blocked |
-| shop.html | — | PASS | 10 listings and sale amounts | 3 | Blocked |
-| work.html | PASS | PASS | Legacy shell and links | Lead | Blocked |
-| worlds.html | — | PASS | 13 anime destinations | 2 | Blocked |
+| about.html | PASS | 17/17 | Legacy shell and links | Lead | 7/17 · 10F Fnt K |
+| anime-chainsaw-man.html | PASS | 12/12 | Set membership and still markup | 2 | 2/12 · 10F K |
+| anime-dragon-ball.html | PASS | 12/12 | Set membership and still markup | 2 | 0/12 · 12F Fnt K |
+| anime-godzilla.html | PASS | 12/12 | Set membership and still markup | 2 | 2/12 · 10F K |
+| anime-hololive.html | PASS | 12/12 | Set membership and still markup | 2 | 2/12 · 10F K |
+| anime-kinnikuman.html | PASS | 12/12 | Set membership and still markup | 2 | 2/12 · 10F K |
+| anime-love-live-sunshine.html | PASS | 12/12 | Set membership and still markup | 2 | 2/12 · 10F K |
+| anime-monster-hunter.html | PASS | 12/12 | Set membership and still markup | 2 | 2/12 · 10F K |
+| anime-my-hero-academia.html | PASS | 12/12 | Set membership and still markup | 2 | 2/12 · 10F K |
+| anime-naruto.html | PASS | 12/12 | Set membership and still markup | 2 | 2/12 · 10F K |
+| anime-one-piece.html | PASS | 19/19 | Set membership and still markup | 2 | 9/19 · 10F K |
+| anime-oshi-no-ko.html | PASS | 12/12 | Set membership and still markup | 2 | 2/12 · 10F K |
+| anime-still-being-identified.html | PASS | 12/12 | Set membership and still markup | 2 | 2/12 · 10F K |
+| anime-yu-yu-hakusho.html | PASS | 12/12 | Set membership and still markup | 2 | 2/12 · 10F K |
+| collection.html | PASS | 9/17 · 8F T | Legacy shell and collection anchor | 3 | 8/17 · 9F Fnt T |
+| condition-guide.html | PASS | 17/17 | Legacy shell and links | Lead | 17/17 |
+| finder.html | PASS | 17/17 | Legacy shell and links | Lead | 7/17 · 10F K |
+| index.html | PASS | 19/19 | 13 names, brand art and V7 hashes | 2 | 19/19 |
+| journal.html | PASS | 17/17 | Legacy shell and links | Lead | 7/17 · 10F K |
+| line-mha-their-story.html | PASS | 10/10 | Line links | 2 | 0/10 · 10F K |
+| line-noir-edge.html | PASS | 10/10 | Line links | 2 | 0/10 · 10F K |
+| line-portrait-of-pirates.html | PASS | 10/10 | Line links | 2 | 0/10 · 10F K |
+| lines.html | PASS | 10/10 | Line links | 2 | 0/10 · 10F K |
+| news-arrival-27-november.html | PASS | 10/10 | Note links | 3 | 0/10 · 10F K |
+| news-noir-edge-in-room-two.html | PASS | 10/10 | Note links | 3 | 0/10 · 10F K |
+| news-portrait-of-pirates-room-one.html | PASS | 10/10 | Note links | 3 | 0/10 · 10F K |
+| news-their-story-last-one.html | PASS | 10/10 | Note links | 3 | 0/10 · 10F K |
+| news.html | PASS | 10/10 | Note links | 3 | 0/10 · 10F K |
+| piece-ai-hoshino.html | PASS | 10/10 | Figure · ai-hoshino.jpg · tentative | 2 | 0/10 · 10F K |
+| piece-all-might.html | PASS | 10/10 | Figure · all-might.jpg · tentative | 2 | 0/10 · 10F K |
+| piece-ashuraman.html | PASS | 10/10 | Stock · ashuraman.jpg | 2 | 0/10 · 10F K |
+| piece-bakugo-lunge.html | PASS | 10/10 | Figure · bakugo-lunge.jpg · tentative | 2 | 0/10 · 10F K |
+| piece-bakugo-this-is-our-story.html | PASS | 10/10 | Stock · bakugo-lunge.jpg | 2 | 0/10 · 10F K |
+| piece-bakugo-ua-class-1a.html | PASS | 10/10 | Stock · bakugo-ua-class-1a.jpg | 2 | 0/10 · 10F K |
+| piece-buffaloman.html | PASS | 10/10 | Stock · placeholder | 2 | 0/10 · 10F K |
+| piece-chainsaw-man-beam.html | PASS | 10/10 | Stock · chainsaw-man-beam.jpg | 2 | 0/10 · 10F K |
+| piece-dia-kurosawa.html | PASS | 10/10 | Figure · dia-kurosawa.jpg · unknown | 2 | 0/10 · 10F K |
+| piece-gamabunta-sofubi.html | PASS | 10/10 | Stock · placeholder | 2 | 0/10 · 10F K |
+| piece-gamabunta.html | PASS | 10/10 | Figure · placeholder · unknown | 2 | 0/10 · 10F K |
+| piece-godzilla-glowing-back.html | PASS | 10/10 | Figure · placeholder · unknown | 2 | 0/10 · 10F K |
+| piece-godzilla-orange-back.html | PASS | 10/10 | Figure · placeholder · tentative | 2 | 0/10 · 10F K |
+| piece-gogeta-ssj4.html | PASS | 10/10 | Figure · gogeta-ssj4.jpg · unknown | 2 | 0/10 · 10F K |
+| piece-goku-ssj4.html | PASS | 10/10 | Figure · goku-ssj4.jpg · unknown | 2 | 0/10 · 10F K |
+| piece-horned-beast.html | PASS | 10/10 | Figure · placeholder · unknown | 2 | 0/10 · 10F K |
+| piece-itachi-uchiha.html | PASS | 10/10 | Figure · itachi-uchiha.jpg | 2 | 0/10 · 10F K |
+| piece-izuku-grey-shirt.html | PASS | 10/10 | Figure · izuku-grey-shirt.jpg · unknown | 2 | 0/10 · 10F K |
+| piece-izuku-running.html | PASS | 10/10 | Figure · izuku-running.jpg · tentative | 2 | 0/10 · 10F K |
+| piece-jiraiya-kuchiyose.html | PASS | 10/10 | Stock · placeholder | 2 | 0/10 · 10F K |
+| piece-kakuzu.html | PASS | 10/10 | Figure · kakuzu.jpg | 2 | 0/10 · 10F K |
+| piece-katsuyu.html | PASS | 10/10 | Figure · placeholder · unknown | 2 | 0/10 · 10F K |
+| piece-konan.html | PASS | 10/10 | Figure · konan.jpg | 2 | 0/10 · 10F K |
+| piece-kozuki-oden.html | PASS | 10/10 | Figure · kozuki-oden.jpg | 2 | 0/10 · 10F K |
+| piece-luffy-gear-5.html | PASS | 10/10 | Figure · luffy-gear-5.jpg | 2 | 0/10 · 10F K |
+| piece-luffy-red-shirt.html | PASS | 10/10 | Figure · luffy-red-shirt.jpg · tentative | 2 | 0/10 · 10F K |
+| piece-manda.html | PASS | 10/10 | Figure · placeholder · unknown | 2 | 0/10 · 10F K |
+| piece-nejire-hado.html | PASS | 10/10 | Figure · nejire-hado.jpg | 2 | 0/10 · 10F K |
+| piece-pain-deva-path.html | PASS | 10/10 | Figure · pain-deva-path.jpg | 2 | 0/10 · 10F K |
+| piece-red-hair-black-cat.html | PASS | 10/10 | Figure · red-hair-black-cat.jpg · unknown | 2 | 0/10 · 10F K |
+| piece-reze.html | PASS | 10/10 | Stock · reze.jpg | 2 | 0/10 · 10F K |
+| piece-roronoa-zoro.html | PASS | 10/10 | Figure · roronoa-zoro.jpg · tentative | 2 | 0/10 · 10F K |
+| piece-sanji.html | PASS | 10/10 | Figure · sanji.jpg · tentative | 2 | 0/10 · 10F K |
+| piece-sasuke-young.html | PASS | 10/10 | Figure · sasuke-young.jpg · unknown | 2 | 0/10 · 10F K |
+| piece-shigaraki-long-hair.html | PASS | 10/10 | Figure · shigaraki-long-hair.jpg · unknown | 2 | 0/10 · 10F K |
+| piece-silver-hair-seated.html | PASS | 10/10 | Figure · silver-hair-seated.jpg · tentative | 2 | 0/10 · 10F K |
+| piece-tigrex.html | PASS | 10/10 | Figure · placeholder · unknown | 2 | 0/10 · 10F K |
+| piece-toga-masterlise-stock.html | PASS | 10/10 | Stock · toga-their-story.jpg | 2 | 0/10 · 10F K |
+| piece-toga-their-story.html | PASS | 10/10 | Figure · toga-their-story.jpg | 2 | 0/10 · 10F K |
+| piece-vegeta-ssj4.html | PASS | 10/10 | Figure · vegeta-ssj4.jpg · unknown | 2 | 0/10 · 10F K |
+| piece-white-blue-figure.html | PASS | 10/10 | Figure · placeholder · unknown | 2 | 0/10 · 10F K |
+| piece-yamato.html | PASS | 10/10 | Figure · yamato.jpg | 2 | 0/10 · 10F K |
+| piece-you-watanabe.html | PASS | 10/10 | Figure · you-watanabe.jpg · unknown | 2 | 0/10 · 10F K |
+| piece-yusuke-urameshi.html | PASS | 10/10 | Stock · placeholder | 2 | 0/10 · 10F K |
+| pieces.html | PASS | 10/10 | 44 destinations | 2 | 10/10 |
+| series.html | PASS | 10/10 | 13 anime destinations | 2 | 0/10 · 10F K |
+| set-chainsaw-man-shop.html | PASS | 10/10 | 2 pieces · status | 2 | 0/10 · 10F K |
+| set-dragon-ball-more.html | PASS | 10/10 | 3 pieces · status | 2 | 0/10 · 10F K |
+| set-godzilla-more.html | PASS | 10/10 | 2 pieces · status | 2 | 0/10 · 10F K |
+| set-hololive-more.html | PASS | 10/10 | 1 pieces · status | 2 | 0/10 · 10F K |
+| set-kinnikuman-shop.html | PASS | 10/10 | 2 pieces · status | 2 | 0/10 · 10F K |
+| set-love-live-sunshine-more.html | PASS | 10/10 | 2 pieces · status | 2 | 0/10 · 10F K |
+| set-mha-their-story.html | PASS | 10/10 | 3 pieces · status | 2 | 0/10 · 10F K |
+| set-monster-hunter-more.html | PASS | 10/10 | 1 pieces · status | 2 | 0/10 · 10F K |
+| set-my-hero-academia-more.html | PASS | 10/10 | 5 pieces · status | 2 | 0/10 · 10F K |
+| set-my-hero-academia-shop.html | PASS | 10/10 | 2 pieces · status | 2 | 0/10 · 10F K |
+| set-naruto-more.html | PASS | 10/10 | 4 pieces · status | 2 | 0/10 · 10F K |
+| set-naruto-shop.html | PASS | 10/10 | 2 pieces · status | 2 | 0/10 · 10F K |
+| set-noir-edge.html | PASS | 10/10 | 4 pieces · status | 2 | 0/10 · 10F K |
+| set-one-piece-more.html | PASS | 10/10 | 3 pieces · status | 2 | 0/10 · 10F K |
+| set-oshi-no-ko-more.html | PASS | 10/10 | 1 pieces · status | 2 | 0/10 · 10F K |
+| set-portrait-of-pirates.html | PASS | 10/10 | 3 pieces · status | 2 | 0/10 · 10F K |
+| set-still-being-identified-more.html | PASS | 10/10 | 3 pieces · status | 2 | 0/10 · 10F K |
+| set-yu-yu-hakusho-shop.html | PASS | 10/10 | 1 pieces · status | 2 | 0/10 · 10F K |
+| shop.html | PASS | 10/10 | 10 listings and sale amounts | 3 | 0/10 · 10F K |
+| work.html | PASS | 10/17 · 7F W | Legacy shell and links | Lead | 0/17 · 17F K W |
+| worlds.html | PASS | 10/10 | 13 anime destinations | 2 | 0/10 · 10F K |
