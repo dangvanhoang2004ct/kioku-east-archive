@@ -2,3 +2,8 @@
 
 - Lead: The CSV count of 32 photo references controls. Preserve 12 placeholders, and document any reused photo.
 - Lead: The port retains all V7 routes and functions, including `work.html`. My Collection is added to the legacy Collection URL so existing deep links keep their behavior.
+- Seat 4 requested `applyLegacyShell(html)` in the build. Accepted. The lead calls it on all seven legacy pages after Home marker replacement. Generated routes already use the shell.
+- Seats 2 and 3 asked for filter and lightbox hooks. Use `select[data-v2i-filter]` with series slugs, `[data-v2i-query]`, `[data-v2i-mine]`, `[data-v2i-piece][data-v2i-series]`, `[data-v2i-count]` and `[data-v2i-empty]`. Seat 3 may also support `[data-v2i-filter-count]` if already wired. Use `data-v2i-lightbox-src` and `data-v2i-lightbox-alt` plus the agreed Have/Want hooks.
+- Seats 2 and 3 have requested shared component styling. Seat 4 owns the shared selectors listed in the seat status files, including a constrained dialog image, scrolling search results and filtered `[hidden]` elements. Seat 3 keeps the Saved shortcut focused on V7 reference records.
+- The lead will record worker commits if the worktree sandbox prevents Git metadata writes. Continue authoring and verification on your own branch and list the exact staged candidates in your status.
+- Seat 5 can use the Playwright venv at `/private/tmp/kioku-v2i-qa` once available, or its existing bundled Node installation. Keep the standard `npm run qa:browser` entry point.
