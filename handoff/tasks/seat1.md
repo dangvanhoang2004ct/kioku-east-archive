@@ -11,3 +11,7 @@ Own only `kioku-v4/data/v2i/**`, `kioku-v4/assets/img/v2i-photos/**`, `kioku-v4/
 Done when 44 unique slugs, every piece has one valid set, all 32 CSV photo references resolve, and no newly asserted facts or edits to the source Sheet.
 
 Stop after your implementation handoff. When the lead gives you the integrated candidate, score the other four seats in §12.4 with criterion evidence, then reassess if requested. Report DONE / IN PROGRESS / BLOCKED / NOT STARTED.
+
+## Final acceptance
+
+Use the established CFO profile with GPT-6.3 Astra and Low reasoning for the final acceptance work in PLAN.md. Record your practical finding and score the four other branches.

@@ -11,3 +11,7 @@ Own only `kioku-v4/components/v2i-shell/**`, `kioku-v4/assets/v2i*.css`, `kioku-
 Done when Single coherent presentation across catalogue and reference flows, mobile navigation works, and themes meet contrast and focus criteria without changing dragon code or assets.
 
 Stop after your implementation handoff. When the lead gives you the integrated candidate, score the other four seats in §12.4 with criterion evidence, then reassess if requested. Report DONE / IN PROGRESS / BLOCKED / NOT STARTED.
+
+## Final acceptance
+
+Use the established COO profile with GPT-6.3 Astra and Medium reasoning for the final acceptance work in PLAN.md. Record your practical finding and score the four other branches.

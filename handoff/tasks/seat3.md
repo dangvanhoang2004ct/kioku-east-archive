@@ -11,3 +11,7 @@ Own only `kioku-v4/collection.html`, `kioku-v4/pages/v2i-utilities/**`, `kioku-v
 Done when A user can search, filter, open and zoom pieces, then mark Have/Want and see it after reload. The original references and seven legacy journeys remain accessible.
 
 Stop after your implementation handoff. When the lead gives you the integrated candidate, score the other four seats in §12.4 with criterion evidence, then reassess if requested. Report DONE / IN PROGRESS / BLOCKED / NOT STARTED.
+
+## Final acceptance
+
+Use the established CTO profile with GPT-6.3 Astra and Medium reasoning for the final acceptance work in PLAN.md. Record your practical finding and score the four other branches.

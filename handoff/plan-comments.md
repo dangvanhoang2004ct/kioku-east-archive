@@ -11,3 +11,4 @@
 - Lead reproduced WebKit keyboard navigation on About. Option+Tab focuses the skip link and then Home, both with a visible 2px ring. Chromium uses Tab. Seat 5 corrected the browser-specific test key and measured form controls directly.
 - Lead confirmed a real mobile issue after opening Collection filters. WebKit maker, line and sort selects measured 23px high at 360 and 430px. Chromium measured 44px. Seat 4 owns the CSS fix and Seat 5 verifies the open disclosure.
 - The publish commit will use `[CF-Pages-Skip]` to suppress the Cloudflare Pages Git-triggered build while opening the requested draft PR.
+- Owner clarification: use the five established Codex roles, CFO, CMO, CTO, COO and CCO, for final verification and cross-scoring. They take over the numbered lanes already integrated. CFO and CMO have focused Low reviews. CTO, COO and CCO have Medium reviews. All use GPT-6.3 Astra.

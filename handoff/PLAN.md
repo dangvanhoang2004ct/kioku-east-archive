@@ -90,3 +90,17 @@
 3. Review every built page individually against sections 2, 3, 6, 8 and 10. For every route record results and send failures with reproduction and owner. Recheck corrected routes on the merged candidate.
 
 **Done when** Every built route appears in a review matrix, failures are attributed, and claims have actual browser or automated evidence.
+
+## Named Codex seats for the final acceptance round
+
+The owner assigned the existing CFO, CMO, CTO, COO and CCO profiles to the final KIOKU acceptance and independent cross-score. Keep the five branch numbers aligned to the established profiles. The previously merged implementation and test evidence remain the starting point. Each profile runs GPT-6.3 Astra under its own existing seat data and authentication. Low and Medium apply to this final round.
+
+| Branch seat | Existing role | Workload | Reasoning | Practical final check |
+|---|---|---|---|---|
+| 1 | CFO | Light | Low | Đối chiếu 10 giá bán, tách hàng bán khỏi bộ sưu tập, xác minh nguồn và trường chưa biết. Chạy verifier CSV và ghi dữ liệu còn thiếu. |
+| 2 | CMO | Light | Low | Rà nhận diện KIOKU, tên 13 anime trên Home, tiếng Anh và độ chính xác của Notes. Xem ảnh chụp hai giao diện ở Home, trang mẫu và Shop. Ghi lỗi có đường dẫn, bằng chứng và mức độ. |
+| 3 | CTO | Heavy | Medium | Rà buộc dữ liệu vào các route, tìm kiếm, Have/Want, localStorage, build và bảo toàn mã/mô hình rồng V7. Xác nhận luồng cũ còn dùng được và chỉ rõ hồi quy có thể tái hiện. |
+| 4 | COO | Heavy | Medium | Rà trải nghiệm mobile, điều hướng, theme, tương phản, bàn phím, nút chọn và fallback 3D. Đối chiếu Chromium/WebKit và ghi ca nào cần chỉnh. |
+| 5 | CCO | Heavy | Medium | Kiểm ma trận nghiệm thu từng trang, điều kiện giữ điểm, ảnh/chữ/giá có căn cứ và ranh giới draft-only. Đối chiếu 95 route và kết quả 1.034 ca mỗi engine. |
+
+Each role records its final check in `handoff/roles/<role>.md` and scores four other lanes in the existing score filenames. These reports supplement the completed implementation and review evidence. The lead assigns corrections back to the owning branch if the score or acceptance fails.

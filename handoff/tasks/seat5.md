@@ -11,3 +11,7 @@ Own only `kioku-v4/tests/**`, `kioku-v4/scripts/check.mjs`, `kioku-v4/scripts/ve
 Done when Every built route appears in a review matrix, failures are attributed, and claims have actual browser or automated evidence.
 
 Stop after your implementation handoff. When the lead gives you the integrated candidate, score the other four seats in §12.4 with criterion evidence, then reassess if requested. Report DONE / IN PROGRESS / BLOCKED / NOT STARTED.
+
+## Final acceptance
+
+Use the established CCO profile with GPT-6.3 Astra and Medium reasoning for the final acceptance work in PLAN.md. Record your practical finding and score the four other branches.
