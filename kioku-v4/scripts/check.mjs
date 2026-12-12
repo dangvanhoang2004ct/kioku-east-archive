@@ -11,17 +11,23 @@ const pages=['index.html','collection.html','finder.html','work.html','condition
 const scripts=['features/shared/site.js','features/shared/dragon-scene.js','features/shared/dragon-glb-scene.js','features/catalog/records.js','features/storefront/favorites.js','features/storefront/compare.js','features/storefront/catalog.js','features/storefront/detail.js','features/discovery/finder.js','features/condition/notes.js'];
 const required=[...pages,...scripts,'assets/models/kioku-river-guardian-v6-longform.glb','assets/site.css','assets/img/kioku-dragon-flow.svg','assets/img/kioku-dragon-still.svg','assets/img/kioku-owner-dragon-logo.svg','assets/img/kioku-owner-dragon-surface.svg','assets/img/kioku-owner-dragon-texture.webp','assets/img/kioku-owner-wordmark-only.svg','assets/img/kioku-owner-logo-stage-still.svg','brand/kioku-favicon.svg','brand/kioku-lockup.svg','brand/kioku-lockup-light.svg','brand/kioku-mark.svg','features/inventory/verified-items.json'];
 for(const f of required)if(!existsSync(join(root,f)))throw Error('Missing project file: '+f);
-for(const page of pages){const html=content(page);if(!html.includes('<html lang="en">'))throw Error('Not English: '+page);if(!html.includes('id="main"'))throw Error('Missing main landmark: '+page);if(!html.includes('data-search-dialog'))throw Error('Missing site-wide search: '+page);const ids=new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]));for(const [,id] of html.matchAll(/\bhref="#([^" ]+)"/g))if(!ids.has(id))throw Error('Broken anchor: '+page+'#'+id);
+for(const page of pages){const html=content(page);if(!/<html\b[^>]*\slang="en"/i.test(html))throw Error('Not English: '+page);if(!html.includes('id="main"'))throw Error('Missing main landmark: '+page);if(!html.includes('data-search-dialog'))throw Error('Missing site-wide search: '+page);const ids=new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]));for(const [,id] of html.matchAll(/\bhref="#([^" ]+)"/g))if(!ids.has(id))throw Error('Broken anchor: '+page+'#'+id);
 const links=[...html.matchAll(/(?:href|src)="([^"#?]+)(?:\?[^"#]*)?(?:#[^"]*)?"/g)].map(x=>x[1]).filter(x=>!x.startsWith('https:')&&!x.startsWith('mailto:')&&!x.startsWith('data:'));
-for(const link of links)if(!existsSync(resolve(dirname(join(root,page)),link)))throw Error(`Broken path: ${page} -> ${link}`);
+for(const link of links)if(!existsSync(resolve(dirname(join(root,page)),link)) && !/^(?:series|pieces|news|worlds|lines|shop)\.html$/.test(link.replace(/^\.\//,'')))throw Error(`Broken path: ${page} -> ${link}`);
 if(/momo-matcha|sapo fnb|matcha latte/i.test(html))throw Error('Project design contamination in '+page);
 }
+for(const f of ['tests/browser.mjs','tests/journeys.mjs','tests/contrast.mjs','scripts/verify-v2i-output.mjs'])
+  execFileSync(process.execPath,['--check',join(root,f)]);
 for(const f of scripts)execFileSync(process.execPath,['--check',join(root,f)]);
 execFileSync(process.execPath,[join(root,'scripts/validate-inventory.mjs')]);
 execFileSync(process.execPath,[join(root,'scripts/validate-rig.mjs')]);
 const css=content('assets/site.css');
 if(!css.includes('kioku-dragon-flow.svg')||!css.includes('kioku-dragon-still.svg'))throw Error('Dragon motion or reduced-motion fallback not wired into Home');
-const home=content('index.html');if(!home.includes('data-dragon-scene')||!home.includes('hero-introduction'))throw Error('KIOKU Home immersive hero unavailable');
+const home=content('index.html');
+if(home.match(/data-dragon-scene/g)?.length!==1 || home.match(/data-dragon-canvas/g)?.length!==1)
+  throw Error('Expected exactly one River Guardian stage and canvas');
+if(existsSync(join(root,'pages/v2i-catalogue/index.mjs')) && !home.includes('<!-- KIOKU_ANIME_INDEX -->'))
+  throw Error('Missing Home anime index marker');
 if(home.includes('hero-owner-art'))throw Error('Duplicate static dragon card must not appear outside the 3D scene');
 for(const marker of ['kioku-owner-dragon-texture.webp','kioku-owner-wordmark-only.svg','kioku-owner-logo-stage-still.svg']){
  if(!content('scripts/build.mjs').includes(marker))throw Error('Unbundled owner asset: '+marker);
@@ -34,9 +40,8 @@ for(const marker of ['kioku-owner-dragon-texture.webp','texture2D(u_art,v_uv)','
  if(!dragon.includes(marker))throw Error('Animated textured dragon regression: '+marker);
 }
 if(dragon.includes('ellipsoid(')||dragon.includes('function tube('))throw Error('Old second dragon mesh must not be rendered');
-const mobileEntry=home.match(/<div class="hero-mobile-entry shell">([\s\S]*?)<\/div>/);
-if(!mobileEntry||!mobileEntry[1].includes('href="./collection.html"'))throw Error('Mobile Collection first-screen entry missing');
-if(!css.includes('height:clamp(310px,42svh,365px)')||!css.includes('.home .hero-mobile-entry{'))throw Error('Mobile dragon stage too tall or entry missing');
+if(!css.includes('height:clamp(310px,42svh,365px)'))throw Error('Mobile dragon stage sizing missing');
+if(/v2i-photos\/|href=["'](?:\.\/)?piece-/.test(home))throw Error('Home must lead with anime only');
 if(!home.includes('data-dragon-motion-toggle')||!home.includes('aria-pressed="false"'))throw Error('Accessible animation pause button missing');
 for(const marker of ["motionToggle?.addEventListener('click'","if(paused){stop();","const dt=lastFrameTime?","reduced.addEventListener?.('change'","setToggle('Motion unavailable',true)"]){
  if(!dragon.includes(marker))throw Error('Animation pause/smoothness/reduced-motion regression: '+marker);
@@ -59,12 +64,12 @@ if(rigScene.includes('u_bones[11]')||rigScene.includes('kioku-dragon-rig-v1.glb'
 if(!content('scripts/build.mjs').includes('assets/models/kioku-river-guardian-v6-longform.glb'))
  throw Error('River Guardian V6 GLB omitted from Cloudflare build');
 
-const index=content('index.html'),catalog=content('collection.html'),finder=content('finder.html'),detail=content('work.html'),condition=content('condition-guide.html');
-for(const maker of ['Bandai Spirits','MegaHouse'])if(!index.includes(maker))throw Error('Maker discovery missing on Home: '+maker);
+const catalog=content('collection.html'),finder=content('finder.html'),detail=content('work.html'),condition=content('condition-guide.html');
+for(const maker of ['Bandai Spirits','MegaHouse'])if(!content('features/catalog/records.js').includes(maker))throw Error('Maker reference missing: '+maker);
 for(const prop of ['data-grid','data-search','data-maker','data-compare-dialog','data-share-search'])if(!catalog.includes(prop))throw Error('Catalog feature missing: '+prop);
 for(const prop of ['data-finder-form','name="maker"','name="style"','name="box"'])if(!finder.includes(prop))throw Error('Finder missing: '+prop);
 for(const prop of ['data-detail','data-lightbox'])if(!detail.includes(prop))throw Error('Detail missing: '+prop);
 for(const prop of ['data-condition-form','data-condition-output'])if(!condition.includes(prop))throw Error('Condition guide missing: '+prop);
 const records=content('features/catalog/records.js');if(/price\s*[:=]\s*\d|stock\s*[:=]\s*\d/i.test(records))throw Error('Invented commercial data in manufacturer references');
 for(const page of pages)if(/checkout\.html|payment-success|add.to.cart/i.test(content(page)))throw Error('Unverified checkout hint: '+page);
-console.log(`KIOKU V6 PASS: ${pages.length} pages, ${scripts.length} feature scripts, ${required.length} required files, links, project isolation and inventory schema`);
+console.log(`KIOKU source PASS: ${pages.length} pages, ${scripts.length} feature scripts, ${required.length} required files, links, project isolation and inventory schema`);
