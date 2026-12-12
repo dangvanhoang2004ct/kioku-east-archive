@@ -67,6 +67,24 @@ html[data-theme="dark"] {
 
 body { overflow-wrap: anywhere; }
 :where(button, select, input, textarea) { max-width: 100%; }
+
+/* WebKit's native dropdown chrome can ignore min-height on touch screens. */
+@media (max-width: 719px), (pointer: coarse) {
+  :is(.filter-group, .catalog-toolbar, .condition-fields) select {
+    min-height: 44px;
+  }
+  :is(.filter-group, .catalog-toolbar, .condition-fields, .kx-tools) select:not([multiple]):not([size]) {
+    -webkit-appearance: none;
+    appearance: none;
+    padding-right: 36px;
+    background-image:
+      linear-gradient(45deg, transparent 49%, currentColor 50%),
+      linear-gradient(135deg, currentColor 50%, transparent 51%);
+    background-position: right 18px center, right 12px center;
+    background-size: 6px 6px;
+    background-repeat: no-repeat;
+  }
+}
 :where(button, summary, select, a[href]) {
   min-width: 44px;
   min-height: 44px;
