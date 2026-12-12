@@ -3,7 +3,7 @@ import {createRequire} from 'node:module';
 import {readdirSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
 import {contrast} from './contrast.mjs';
-import {journeys} from './journeys.mjs';
+import {fontsReady, journeys, reloadWithFonts} from './journeys.mjs';
 
 const playwright = createRequire(import.meta.url)(process.argv[3]);
 const engine = process.env.KIOKU_BROWSER || 'chromium';
@@ -44,7 +44,8 @@ async function open(width, mode = 'normal') {
     if (r.status() >= 400) errors.push(r.status() + ' ' + r.url());
   });
   page.on('requestfailed', r => {
-    if (!r.failure()?.errorText.includes('ABORTED')) errors.push(r.url() + ' ' + r.failure()?.errorText);
+    const reason = r.failure()?.errorText || 'request failed';
+    if (r.resourceType() === 'font' || !reason.includes('ABORTED')) errors.push(r.url() + ' ' + reason);
   });
   return {page, errors, context};
 }
@@ -55,10 +56,13 @@ async function run(session, route, scenario, seat, action) {
   try {
     const response = await page.goto('/' + route);
     assert.equal(response.status(), 200);
+    await fontsReady(page);
     await action(page);
   } catch (e) {
     errors.push(e.message);
   }
+  // Attribute outstanding font requests to this scenario, including failed actions.
+  await fontsReady(page).catch(e => errors.push(e.message));
   if (errors.length) {
     const evidence = [id, ...errors.splice(0)].join(' | ');
     console.error('FAIL', evidence);
@@ -82,8 +86,9 @@ async function inspect(page) {
     const controls = document.querySelectorAll('button:enabled,a[href],input:enabled,select,textarea,summary');
     for (const el of controls) {
       if (!el.getClientRects().length || getComputedStyle(el).visibility === 'hidden') continue;
-      const label = el.labels?.[0] || el;
-      const rect = label.getBoundingClientRect();
+      // A search or sort label can be visually hidden while its field is full size.
+      const target = el.matches('input[type=radio],input[type=checkbox]') ? el.labels?.[0] || el : el;
+      const rect = target.getBoundingClientRect();
       if (rect.right < 0 || rect.bottom < 0) continue;
       const name = (el.getAttribute('aria-label') || el.textContent || el.outerHTML).trim().slice(0, 42);
       if (el.tabIndex < 0) issues.push('tab ' + name);
@@ -96,14 +101,20 @@ async function inspect(page) {
   const colors = await page.evaluate(contrast);
   if (colors.failures.length) issues.push('AA ' + colors.failures.join(', '));
   if (!colors.tested) issues.push('no measurable solid text');
-  await page.keyboard.press('Tab');
+  const key = engine === 'webkit' ? 'Alt+Tab' : 'Tab';
+  await page.keyboard.press(key);
   const focus = await page.evaluate(() => {
     const el = document.activeElement;
     const css = getComputedStyle(el);
-    return el !== document.body && el.matches(':focus-visible') &&
-      (parseFloat(css.outlineWidth) > 0 || css.boxShadow !== 'none');
+    const rect = el.getBoundingClientRect();
+    const visible = rect.width > 0 && rect.height > 0 && rect.bottom > 0 && rect.top < innerHeight &&
+      rect.right > 0 && rect.left < innerWidth && css.visibility === 'visible' && Number(css.opacity) > 0;
+    const ring = parseFloat(css.outlineWidth) >= 2 && !['none', 'hidden'].includes(css.outlineStyle) &&
+      css.outlineColor !== 'rgba(0, 0, 0, 0)';
+    if (el.matches('a.skip[href="#main"]:focus-visible') && visible && ring) return null;
+    return [el.tagName, el.id, el.className, el.matches(':focus-visible'), css.outline, visible].join(' ');
   });
-  if (!focus) issues.push('first Tab focus');
+  if (focus) issues.push(key + ' expected visible skip link with 2px focus ring, got ' + focus);
   assert.deepEqual(issues, []);
 }
 
@@ -111,7 +122,7 @@ async function theme(page, expected) {
   const toggle = page.locator('[data-v2i-theme-toggle]:visible').first();
   if (await page.getAttribute('html', 'data-theme') !== expected) {
     await toggle.press('Enter');
-    await page.reload();
+    await reloadWithFonts(page);
   }
   assert.equal(await page.getAttribute('html', 'data-theme'), expected);
   assert.equal(await page.evaluate(() => localStorage.getItem('kioku.v2i.theme')), expected);

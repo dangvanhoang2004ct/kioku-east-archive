@@ -1,5 +1,18 @@
 import assert from 'node:assert/strict';
 
+// Let layout and any newly used font faces settle before navigating away.
+export async function fontsReady(page) {
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+  });
+}
+
+export async function reloadWithFonts(page) {
+  await fontsReady(page);
+  await page.reload();
+  await fontsReady(page);
+}
+
 async function search(page, queries) {
   const trigger = page.locator('[data-open-search]:visible').first();
   await trigger.press('Enter');
@@ -57,12 +70,12 @@ async function collection(page) {
   assert.equal(state.get('sort'), 'az');
   assert.equal(state.get('maker'), 'MegaHouse');
   assert.equal(state.get('q'), 'G.E.M.');
-  await page.reload();
+  await reloadWithFonts(page);
   assert.equal(await cards.count(), 1);
   await page.click('[data-reset]');
   await cards.first().locator('[data-favorite]').click();
   await page.click('[data-saved-filter]');
-  await page.reload();
+  await reloadWithFonts(page);
   assert.equal(await cards.count(), 1);
   await page.click('[data-reset]');
   for (const button of (await cards.locator('[data-compare]').all()).slice(0, 4)) await button.click();
@@ -81,6 +94,7 @@ async function finder(page) {
   const picks = page.locator('[data-finder-recommendations] a');
   assert(await picks.count() >= 2);
   assert.match(await page.innerText('[data-finder-box-guide]'), /accessories/i);
+  await fontsReady(page);
   await picks.first().click();
   await page.waitForURL('**/work.html?ref=pop');
   await page.locator('.detail-copy h1').waitFor();
@@ -110,6 +124,16 @@ async function notes(page) {
 }
 
 async function work(page) {
+  assert.equal(new URL(page.url()).search, '');
+  assert.equal(await page.innerText('[data-detail] .detail-missing h1'), 'Reference not found');
+  const back = page.locator('[data-detail] .detail-missing a');
+  assert.equal(await back.innerText(), 'Return to Collection');
+  assert.equal(new URL(await back.getAttribute('href'), page.url()).pathname, '/collection.html');
+  assert.equal(await page.locator('[data-zoom]').count(), 0);
+
+  await fontsReady(page);
+  const response = await page.goto('/work.html?ref=ichiban-kuji');
+  assert.equal(response.status(), 200);
   assert.match(await page.innerText('.detail-copy h1'), /ichiban kuji/i);
   await page.click('[data-zoom]');
   await page.locator('[data-lightbox]').waitFor();
@@ -121,6 +145,7 @@ function editorial(heading, target) {
   return async page => {
     assert.match(await page.innerText('h1'), heading);
     assert(await page.locator('main h2').count() >= 2);
+    await fontsReady(page);
     await page.locator(`main a[href$="${target}"]`).first().click();
     await page.waitForURL('**/' + target);
   };
@@ -128,14 +153,17 @@ function editorial(heading, target) {
 
 async function catalogue(page) {
   await search(page, [['Yamato', 'piece-yamato.html'], ['Naruto', 'anime-naruto.html']]);
+  await fontsReady(page);
   await page.locator('main a[href$="set-portrait-of-pirates.html"]').first().click();
   await page.locator('[data-v2i-lightbox-src]').first().click();
   await page.locator('dialog[open],[role=dialog]:visible').first().waitFor();
   await page.keyboard.press('Escape');
+  await fontsReady(page);
   await page.locator('main a[href$="piece-yamato.html"]').first().click();
   for (const action of ['have', 'want']) await page.click(`[data-v2i-${action}="yamato"]`);
+  await fontsReady(page);
   await page.goto('/collection.html#my-collection');
-  await page.reload();
+  await reloadWithFonts(page);
   for (const list of ['have', 'want']) {
     await page.locator(`[data-${list}-list] a[href$="piece-yamato.html"]`).waitFor();
   }
@@ -143,6 +171,7 @@ async function catalogue(page) {
     assert((await page.evaluate(k => JSON.parse(localStorage.getItem(k)), key)).includes('yamato'));
   }
   assert.equal(await page.locator('[data-grid] [data-favorite][aria-pressed=true]').count(), 1);
+  await fontsReady(page);
   await page.goto('/pieces.html');
   const filter = page.locator('[data-v2i-filter]').first();
   await filter.selectOption('one-piece');
