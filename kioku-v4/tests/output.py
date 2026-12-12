@@ -15,7 +15,7 @@ line-portrait-of-pirates news-arrival-27-november news-noir-edge-in-room-two
 news-portrait-of-pirates-room-one news-their-story-last-one"""
 DRAGON = {
     'features/shared/dragon-round35.js':
-        '642918831f0549a8e6e83066cacf81d411b28379715875e2ef01e32f62f391b7',
+        '6dcad16ace929947481c393a4abc0b8162f2da622469bab7a89158e01df4d0ac',
     'assets/models/KIOKU-Dragon-Web.glb':
         'c42efb186d606a3d467367f95eaa46656fa727486b53a760dbece9c80ba7fb78',
     'features/shared/dragon-glb-scene.js':

@@ -17,7 +17,8 @@
 
   const setToggleState = (label, disabled, pressed = false) => {
     if (!toggleBtn) return;
-    toggleBtn.textContent = label;
+    // Keep the text node stable between pointer down and up in WebKit.
+    if (toggleBtn.textContent !== label) toggleBtn.textContent = label;
     toggleBtn.disabled = disabled;
     toggleBtn.setAttribute('aria-pressed', pressed ? 'true' : 'false');
   };

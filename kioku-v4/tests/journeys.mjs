@@ -46,6 +46,13 @@ async function home(page, baseline) {
   const toggle = page.locator('[data-dragon-motion-toggle]');
   await page.locator('[data-dragon-state="animated"],[data-dragon-state="fallback"]').waitFor();
   if (await toggle.isEnabled()) {
+    if (await page.locator('[data-realm-select="water"]').count()) {
+      assert(await toggle.evaluate(async button => {
+        const label = button.firstChild;
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        return label === button.firstChild;
+      }), 'Round-35 replaced the Pause label during animation');
+    }
     await toggle.click();
     assert.equal(await toggle.getAttribute('aria-pressed'), 'true');
     await canvas.press('ArrowRight');
