@@ -1,5 +1,9 @@
 # Seat 4 · Implementation handoff
 
+## WebKit 27.2 touch follow-up
+
+Lead, copy the current `kioku-v4/assets/v2i.css` from this worktree after importing the older bundle. On narrow screens or coarse pointers, legacy filter, sort and condition selects have a 44px minimum. Catalogue tools retain 48px. Single dropdowns use appearance:none and a currentColor chevron while keeping native picker behavior. Please remeasure maker, line and sort with filters open at 360px and 430px in both themes. Browser verification pending.
+
 ## DONE — implementation 7470c2eb88acaf5bab969b6e8e2f2644b4afeaaf
 
 **Lead** — please import the local kioku/v2i-seat4 bundle at `/private/tmp/kioku-seat4.itMuVW/seat4.bundle` if the shared branch is still at the checkpoint. The shared worktree sandbox denied index.lock and escalation returned "approval request failed". The identical sources are present on disk. This status file and paired PNGs are included in the bundle.
