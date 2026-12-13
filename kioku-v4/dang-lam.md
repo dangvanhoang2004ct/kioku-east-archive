@@ -1,5 +1,13 @@
 # KIOKU — Việc đang làm
 
+## KIOKU v2i verification — 13/12/2026
+
+- The tested KIOKU port was integrated into `kioku/v2i` from Draft PR #10’s V7 commit `f558ee5`.
+- Built 95 pages, including the existing seven URLs. Verified all three source CSVs, 44 pieces and all 30 owner crops. Both browser engines passed 1,034 scenarios. The V7 dragon model and runtime match the starting V7 commit.
+- Five named Codex seats completed the independent evaluation. See [cross-scores](../handoff/scores/summary.md) and [page review](../handoff/review/matrix.md).
+- Release stage is a draft PR into the V7 branch. The Cloudflare Pages skip prefix applies to the publication commit.
+
+
 ## Checkpoint xác minh: 16/11/2026 — KIOKU V6 / Shelf Echo
 - [x] GitHub riêng: `dangvanhoang2004ct/kioku-east-archive`; dự án website ở `kioku-v4/`.
 - [x] PR #1 "KIOKU V6 — Shelf Echo redesign and collector UX" đã merge vào `main`; merge SHA **`d8299feb3813941200bb036be417785c31069f0f`** (đối chiếu GitHub).

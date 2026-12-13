@@ -1,0 +1,110 @@
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Shippori+Mincho:wght@600;700&display=swap");
+@import "./v2i-shell.css";
+@import "./v2i-catalogue.css";
+@import "./v2i-legacy.css";
+
+:root {
+  color-scheme: light;
+  --kx-blue: #2936A3;
+  --kx-ink: #15182A;
+  --kx-gold: #d9bf86;
+  --kx-line: rgb(21 24 42 / 12%);
+  --kx-soft: #ebeffb;
+  --kx-mute: #50566b;
+  --kx-card: #fff;
+  --kx-paper: #f8f9fd;
+  --kx-text: var(--kx-ink);
+  --kx-accent: var(--kx-blue);
+  --kx-hover: #202b82;
+  --kx-on-accent: #fff;
+  --kx-kicker: var(--kx-blue);
+  --kx-ok: #156044;
+  --kx-wait: #754609;
+  --kx-edge: #707792;
+  --l-fd: "Shippori Mincho", Georgia, serif;
+  --l-fs: "Noto Sans", system-ui, sans-serif;
+
+  /* Share the same semantic roles with V7 controls and reading pages. */
+  --page: 1180px;
+  --font-body: var(--l-fs);
+  --paper: var(--kx-paper);
+  --surface: var(--kx-card);
+  --ink: var(--kx-text);
+  --muted: var(--kx-mute);
+  --accent: var(--kx-accent);
+  --accent-hover: var(--kx-hover);
+  --line: var(--kx-line);
+  --control: var(--kx-edge);
+  --mist: var(--kx-soft);
+  --success: var(--kx-ok);
+  --focus: var(--kx-accent);
+  --focus-on-dark: var(--kx-gold);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --kx-line: rgb(255 255 255 / 16%);
+  --kx-soft: #282f4c;
+  --kx-mute: #c0c6de;
+  --kx-card: #1f2338;
+  --kx-paper: var(--kx-ink);
+  --kx-text: #f6f6ff;
+  --kx-accent: #bbc6ff;
+  --kx-hover: #dce1ff;
+  --kx-on-accent: var(--kx-ink);
+  --kx-kicker: var(--kx-gold);
+  --kx-ok: #93e6bf;
+  --kx-wait: #ffcf90;
+  --kx-edge: #949dbc;
+  --danger: #ffa39b;
+  --focus: var(--kx-gold);
+}
+
+.kx-w, .shell {
+  width: min(var(--page), 100% - 32px);
+  margin-inline: auto;
+}
+
+body { overflow-wrap: anywhere; }
+:where(button, select, input, textarea) { max-width: 100%; }
+
+/* WebKit's native dropdown chrome can ignore min-height on touch screens. */
+@media (max-width: 719px), (pointer: coarse) {
+  :is(.filter-group, .catalog-toolbar, .condition-fields) select {
+    min-height: 44px;
+  }
+  :is(.filter-group, .catalog-toolbar, .condition-fields, .kx-tools) select:not([multiple]):not([size]) {
+    -webkit-appearance: none;
+    appearance: none;
+    padding-right: 36px;
+    background-image:
+      linear-gradient(45deg, transparent 49%, currentColor 50%),
+      linear-gradient(135deg, currentColor 50%, transparent 51%);
+    background-position: right 18px center, right 12px center;
+    background-size: 6px 6px;
+    background-repeat: no-repeat;
+  }
+}
+:where(button, summary, select, a[href]) {
+  min-width: 44px;
+  min-height: 44px;
+}
+:where(a[href]) { display: inline-flex; align-items: center; }
+:where(button:disabled) { cursor: not-allowed; }
+[hidden] { display: none !important; }
+
+body :focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--paper);
+}
+:where(a, button, input, select, summary) { scroll-margin: 12px; }
+input::placeholder, textarea::placeholder { color: var(--muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

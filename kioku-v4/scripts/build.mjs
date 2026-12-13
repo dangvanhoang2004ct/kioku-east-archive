@@ -1,9 +1,11 @@
 import {cpSync,rmSync,mkdirSync} from 'node:fs';
 import {join,resolve} from 'node:path';
+import {round35Assets} from './round35-assets.mjs';
+import {buildV2i} from './v2i-build.mjs';
 const base=resolve(import.meta.dirname,'..'),out=join(base,'dist');
 rmSync(out,{recursive:true,force:true});mkdirSync(out,{recursive:true});
 const pages=['index.html','collection.html','work.html','condition-guide.html','journal.html','about.html','finder.html','_headers'];
-for(const file of pages)cpSync(join(base,file),join(out,file));
+cpSync(join(base,'_headers'),join(out,'_headers'));
 for(const f of ['assets/site.css','brand/kioku-favicon.svg','brand/kioku-lockup.svg','brand/kioku-lockup-light.svg','brand/kioku-mark.svg']){
  mkdirSync(join(out,f.split('/').slice(0,-1).join('/')),{recursive:true});cpSync(join(base,f),join(out,f));
 }
@@ -13,4 +15,9 @@ for(const asset of ['assets/img/reference-plate.svg','assets/img/kioku-dragon-fl
 for(const f of ['features/shared/site.js','features/shared/dragon-scene.js','features/shared/dragon-glb-scene.js','features/catalog/records.js','features/storefront/favorites.js','features/storefront/catalog.js','features/storefront/detail.js','features/storefront/compare.js','features/discovery/finder.js','features/condition/notes.js']){
  mkdirSync(join(out,f.split('/').slice(0,-1).join('/')),{recursive:true});cpSync(join(base,f),join(out,f));
 }
-console.log('KIOKU V6 static frontend built: seven English pages, modular discovery, comparisons and condition notes; no transaction backend or checkout');
+for (const asset of round35Assets) {
+  const directory = asset.slice(0, asset.lastIndexOf('/'));
+  mkdirSync(join(out, directory), { recursive: true });
+  cpSync(join(base, asset), join(out, asset));
+}
+buildV2i(base,out,pages);
