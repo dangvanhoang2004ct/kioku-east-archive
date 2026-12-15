@@ -163,3 +163,7 @@ Chỉ sửa repository Kioku. Không ghi đè mã, quy tắc, tài sản hoặc 
 - Đã chọn B với Round-35 của A ở đầu. Nhánh preview/guardian-spotlight dùng npm run build tại kioku-v4, xuất dist. Bộ tạo ba bản trước chỉ dùng ở commit 838ccc4.
 - Mặc định tối, tôn trọng lựa chọn sáng đã lưu. Trang chủ chuyển thủ công giữa Luffy, Ai và Bakugo. Màu, kiểu chữ, thẻ, nút và bộ lọc áp dụng toàn site.
 - Kiểm tra node scripts/verify-v2i-output.mjs và node tests/spotlight.mjs <đường dẫn tới playwright>. WebGL thật trên Chromium, kiểm tra dự phòng trên Chromium và WebKit. Chỉ Preview, chờ duyệt.
+
+## 2026-12-15 — Đã phát hành Guardian + Spotlight
+- Chủ dự án duyệt ced72db6. Production https://kioku-east-archive.pages.dev/ deployment 026a78b1-b6b8-434c-b599-7c2f71d48326, commit 42b91eb. Wrangler Pages deploy trực tiếp, chưa merge GitHub main. Bản trước da682eed-5ab2-438c-bd37-a64954b2e8e9.
+- Build và audit 95 trang đạt. 184 tệp khớp bản dựng Preview, bỏ noindex riêng Preview. Đã đối chiếu 95 HTML và 5 tài nguyên trên tên miền chính, bao gồm GLB Round-35.
