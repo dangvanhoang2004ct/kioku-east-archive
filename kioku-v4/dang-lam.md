@@ -154,3 +154,7 @@ Chỉ sửa repository Kioku. Không ghi đè mã, quy tắc, tài sản hoặc 
   - **Chuyển động**: Khung xương 10 đốt thẳng trục (`use_connect=False`, `roll=0`), 181 keyframes (30 Hz, `0.00s..6.00s`, `LINEAR`, đầu `RG_Bone_00_HEAD` cố định `0.0`, thân giữa dịch chuyển `[0.161, 0.0323, 0.1411, 0.0011]`, đuôi `[0.1173, 0.4669, 0.3161, 0.0008]`), khép kín chu kỳ 6 giây mượt mà tương đương chuẩn Codex V6.
   - **Kiểm thử sau chỉnh sửa cuối**: Blender 5.3.0 export (`19,882` vertices, `36,304` triangles, `1,135,444` bytes), `npm test`, `npm run build`, `npm run preview`, và Node WebGL mock (mobile `390px`, desktop `1440px`, Pause/Play, `prefers-reduced-motion`, fallback không WebGL) đều PASS.
   - **Chờ Codex/GPT & Chủ dự án**: Chưa merge `main`, chưa deploy Production. Còn chờ QA trình duyệt Safari/Chromium GPU thực tế và `gh auth login` để push nhánh.
+
+## 2026-12-15 — Preview trang chủ
+- Nền 621490b khớp HTML Production. Chạy npm run build rồi node directions/build.mjs từ kioku-v4 để tạo ../previews/{a,b,c}. A mở bằng Round-35, B chọn figure, C chọn anime. Giữ nguyên các trang con.
+- Chờ chọn phương án. Chưa merge hay đổi Production.
