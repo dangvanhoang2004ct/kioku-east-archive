@@ -4,7 +4,7 @@ import {
 import { join } from 'node:path';
 import { applyLegacyShell } from '../components/v2i-shell/index.mjs';
 import {
-  renderHomeIndex,
+  renderHomeIndex, renderSpotlight,
   renderPages as renderCataloguePages,
 } from '../pages/v2i-catalogue/index.mjs';
 import { renderPages as renderUtilityPages } from '../pages/v2i-utilities/index.mjs';
@@ -25,7 +25,8 @@ export function buildV2i(base, out, legacyPages) {
     let html = readFileSync(path, 'utf8');
     if (filename === 'index.html') {
       if (!html.includes(homeMarker)) throw new Error('Missing anime index marker on Home');
-      html = html.replace(homeMarker, () => renderHomeIndex());
+      html = html.replace(homeMarker, renderHomeIndex)
+        .replace('<!-- KIOKU_SPOTLIGHT -->', renderSpotlight);
     }
     writeFileSync(join(out, filename), applyLegacyShell(html));
   }

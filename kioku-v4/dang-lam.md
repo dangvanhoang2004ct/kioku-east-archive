@@ -158,3 +158,8 @@ Chỉ sửa repository Kioku. Không ghi đè mã, quy tắc, tài sản hoặc 
 ## 2026-12-15 — Preview trang chủ
 - Nền 621490b khớp HTML Production. Chạy npm run build rồi node directions/build.mjs từ kioku-v4 để tạo ../previews/{a,b,c}. A mở bằng Round-35, B chọn figure, C chọn anime. Giữ nguyên các trang con.
 - Chờ chọn phương án. Chưa merge hay đổi Production.
+
+## 2026-12-15 — Guardian + Spotlight
+- Đã chọn B với Round-35 của A ở đầu. Nhánh preview/guardian-spotlight dùng npm run build tại kioku-v4, xuất dist. Bộ tạo ba bản trước chỉ dùng ở commit 838ccc4.
+- Mặc định tối, tôn trọng lựa chọn sáng đã lưu. Trang chủ chuyển thủ công giữa Luffy, Ai và Bakugo. Màu, kiểu chữ, thẻ, nút và bộ lọc áp dụng toàn site.
+- Kiểm tra node scripts/verify-v2i-output.mjs và node tests/spotlight.mjs <đường dẫn tới playwright>. WebGL thật trên Chromium, kiểm tra dự phòng trên Chromium và WebKit. Chỉ Preview, chờ duyệt.

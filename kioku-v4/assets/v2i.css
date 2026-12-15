@@ -108,3 +108,134 @@ input::placeholder, textarea::placeholder { color: var(--muted); }
     transition: none !important;
   }
 }
+
+/* Figure Spotlight — shared palette and editorial type */
+:root {
+  --l-fd: Georgia, "Times New Roman", serif;
+  --kx-paper: #faf8f3;
+  --kx-ink: #191818;
+  --kx-mute: #615b54;
+  --kx-blue: #805419;
+  --kx-hover: #55350d;
+  --kx-gold: #eed095;
+  --kx-soft: #eee9e0;
+  --kx-line: #23191030;
+}
+html[data-theme="dark"] {
+  --kx-paper: #101012;
+  --kx-card: #19191b;
+  --kx-soft: #252426;
+  --kx-line: #eed09538;
+  --kx-text: #faf7f1;
+  --kx-mute: #c2bdb5;
+  --kx-accent: var(--kx-gold);
+  --kx-hover: #fff1cf;
+  --kx-edge: #948e85;
+}
+.kx-header, .kx-footer { background: var(--paper); }
+.kx-header .kx-nav a[aria-current] { text-decoration-color: var(--accent); }
+.kx-nav [data-saved-count] { color: var(--accent); }
+.kx-sec h1, .page-heading h1, .reading h2, .article-hero h1, .detail-copy h1 {
+  font-weight: 400;
+  letter-spacing: -.045em;
+  line-height: 1.07;
+}
+.kx-sec h1 { font-size: clamp(2.4rem, 5.4vw, 5rem); }
+.kx-detail h1 { font-size: clamp(2rem, 4vw, 4rem); }
+.kx-chapters { font-weight: 400; }
+.kx-chapters a { padding-block: 21px; }
+.kx-grid .kx-card {
+  border-bottom-width: 1px;
+  padding: clamp(10px, 1.3vw, 20px);
+  gap: 12px;
+}
+.kx-card :is(h2,h3,strong) { font-family: var(--l-fd); font-weight: 500; line-height: 1.14; }
+.kx-card .kx-photo { margin-bottom: 6px; }
+.kx-photo:not(.kx-placeholder) { background: var(--paper); }
+.kx-tools { background: var(--surface); border-block: 1px solid var(--line); }
+.kx-btn, .kx-chip, .btn, .kx-tools :is(input,select) { border-radius: 0; }
+.kx-detail .kx-zoom { border-color: var(--line); background: var(--surface); }
+.kx-detail .kx-zoom:hover { border-color: var(--accent); }
+.kx-article { font-size: 1.075rem; }
+.kx-footer { padding-block: clamp(32px,5vw,72px); }
+
+/* Keep the original Round-35 scene and its controls above the featured pieces. */
+.home .kx-header { position: relative; }
+.home .hero-stage { height: clamp(460px,60svh,780px); }
+.home .hero-mobile-entry, .home .hero-scroll-cue { display: none; }
+.show {
+  position: relative;
+  isolation: isolate;
+  color: #faf7f1;
+  background: #101012;
+  --focus: var(--kx-gold);
+}
+.show article:not([hidden]) {
+  display: grid;
+  grid-template-columns: 43% 57%;
+  align-items: center;
+  max-width: 1760px;
+  margin-inline: auto;
+}
+.show article > div { padding: 50px 0 130px 8vw; position: relative; z-index: 1; }
+.show article > div > a:first-child { color: var(--kx-gold); font-size: 19px; }
+.show h2 {
+  font: 400 clamp(62px,7.6vw,132px)/1.04 var(--l-fd);
+  letter-spacing: -.045em;
+  color: inherit;
+  margin: 18px 0 38px;
+  text-wrap: balance;
+}
+.show img {
+  width: 100%;
+  height: clamp(590px,78svh,980px);
+  object-fit: contain;
+  mask-image: linear-gradient(90deg,transparent,#000 17%,#000 83%,transparent);
+}
+.show .go {
+  padding: 15px 24px;
+  gap: 26px;
+  background: var(--kx-gold);
+  color: #181513;
+  font: 600 15px/1.3 var(--l-fs);
+}
+.show .go:hover { background: white; }
+.switch {
+  display: flex;
+  align-items: center;
+  position: absolute;
+  z-index: 2;
+  left: calc(max(0px,50% - 880px) + 8vw);
+  bottom: 5%;
+  gap: 16px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.switch button {
+  border: 1px solid #ffffff80;
+  color: white;
+  background: transparent;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  font-size: 24px;
+  cursor: pointer;
+}
+.switch button:hover { background: #ffffff28; }
+@media(max-width:740px) {
+  .home .hero-stage { height:54svh; min-height:390px; }
+  .home .hero-dragon-fallback {
+    object-fit: contain;
+    height: auto;
+    margin-block: auto;
+    mask-image: linear-gradient(transparent,black 20%,black 80%,transparent);
+  }
+  .show article:not([hidden]) { display:flex; flex-direction:column-reverse; align-items:stretch; }
+  .show img { height:46svh; mask-image:linear-gradient(black 80%,transparent); }
+  .show article > div { padding:0 6vw 90px; }
+  .show h2 { font-size:12vw; margin:10px 0 20px; }
+  .switch { left:6vw; bottom:20px; }
+}
+.anime-heading { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px 18px; margin-bottom:22px; }
+.anime-heading h1 { margin:0; }
+.home .hero-motion-toggle:disabled { display:none; }

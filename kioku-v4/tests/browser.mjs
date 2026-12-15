@@ -155,7 +155,7 @@ try {
     const session = await open(width);
     for (const route of routes) {
       if (baseline) await run(session, route, 'layout', 4, inspect);
-      else for (const scheme of ['dark', 'light']) {
+      else for (const scheme of ['light', 'dark']) {
         await run(session, route, scheme, '4/' + owner(route), p => theme(p, scheme));
       }
     }

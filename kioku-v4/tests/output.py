@@ -150,9 +150,12 @@ def audit(data, baseline):
             check('features/shared/dragon-round35.js' in page.raw, 'Round-35 is active')
             check(all(f'data-realm-select="{realm}"' in page.raw for realm in ('water', 'coral')),
                   'Round-35 realm controls')
-            check(not any(h.startswith(('piece-', 'set-')) for h in links), 'figure links')
-            check(all(re.search('dragon|logo|wordmark|lockup|kioku-mark', a.get('src', ''))
-                      for a in page.images), 'non-brand image')
+            picks = {'luffy-gear-5', 'ai-hoshino', 'bakugo-lunge'}
+            graph('piece-', [p for p in pieces if p['slug'] in picks])
+            photos = {a['src'].split('/')[-1] for a in page.images if 'v2i-photos/' in a.get('src', '')}
+            check(photos == {slug + '.jpg' for slug in picks}, 'spotlight photos')
+            check(page.raw.index('data-dragon-scene') < page.raw.index('id="spotlight"') <
+                  page.raw.index('class="kx-chapters"'), 'home section order')
         for row in series:
             if row['page'] == name:
                 check('data-v2i-world' in page.raw and '<svg' in page.raw, 'world fallback')

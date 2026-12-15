@@ -1,13 +1,12 @@
 // Blocking head script sets the palette before first paint, even on legacy pages.
 (() => {
   const key = 'kioku.v2i.theme';
-  const system = matchMedia('(prefers-color-scheme: dark)');
   let preference;
   let toggle;
 
   function apply(value) {
     preference = ['light', 'dark'].includes(value) ? value : null;
-    const theme = preference || (system.matches ? 'dark' : 'light');
+    const theme = preference || 'dark';
     document.documentElement.dataset.theme = theme;
     toggle?.setAttribute('aria-pressed', String(theme === 'dark'));
   }
@@ -21,7 +20,6 @@
   }
 
   restore();
-  system.addEventListener('change', () => apply(preference));
   window.addEventListener('storage', event => {
     if (!event.key || event.key === key) restore();
   });

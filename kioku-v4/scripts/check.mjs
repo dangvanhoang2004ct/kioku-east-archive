@@ -41,7 +41,7 @@ for(const marker of ['kioku-owner-dragon-texture.webp','texture2D(u_art,v_uv)','
 }
 if(dragon.includes('ellipsoid(')||dragon.includes('function tube('))throw Error('Old second dragon mesh must not be rendered');
 if(!css.includes('height:clamp(310px,42svh,365px)'))throw Error('Mobile dragon stage sizing missing');
-if(/v2i-photos\/|href=["'](?:\.\/)?piece-/.test(home))throw Error('Home must lead with anime only');
+if(!/data-dragon-scene[\s\S]+KIOKU_SPOTLIGHT[\s\S]+KIOKU_ANIME_INDEX/.test(home))throw Error('Expected dragon, spotlight and anime index');
 if(!home.includes('data-dragon-motion-toggle')||!home.includes('aria-pressed="false"'))throw Error('Accessible animation pause button missing');
 for(const marker of ["motionToggle?.addEventListener('click'","if(paused){stop();","const dt=lastFrameTime?","reduced.addEventListener?.('change'","setToggle('Motion unavailable',true)"]){
  if(!dragon.includes(marker))throw Error('Animation pause/smoothness/reduced-motion regression: '+marker);

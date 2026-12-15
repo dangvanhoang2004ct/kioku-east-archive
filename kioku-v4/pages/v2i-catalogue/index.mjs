@@ -123,3 +123,30 @@ export function* renderPages() {
     }
   }
 }
+
+export function renderSpotlight() {
+  const picks = [
+    ['luffy-gear-5', 'Luffy, Gear 5'],
+    ['ai-hoshino', 'Ai Hoshino'],
+    ['bakugo-lunge', 'Katsuki Bakugo'],
+  ];
+  const slides = picks.map(([slug, name], i) => {
+    const item = pieces.get(slug);
+    const anime = series.find(s => s.name === item.series);
+    return `<article ${i ? 'hidden' : ''}>
+      <div>${link(anime.page, anime.name)}
+        <h2>${esc(name)}</h2>
+        <a class="go" href="./${item.page}">View figure <span aria-hidden="true">↗</span></a>
+      </div>
+      <img src="./assets/img/v2i-photos/${esc(item.photo)}" alt="${esc(item.title)}">
+    </article>`;
+  });
+  return `<section class="show" id="spotlight" aria-label="Figure spotlight">
+    ${slides.join('\n')}
+    <div class="switch" hidden>
+      <button aria-label="Previous figure">←</button>
+      <output></output>
+      <button aria-label="Next figure">→</button>
+    </div>
+  </section>`;
+}
