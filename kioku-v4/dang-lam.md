@@ -22,6 +22,13 @@
 - **P3 — PASS cục bộ:** `npm test`, `npm run build`, `npm run preview`; cả bảy HTML chỉ đổi định dạng khoảng trắng, 23 tệp đầu ra trùng từng byte. 14 kịch bản Favorites/Compare khớp bản cũ, gồm giới hạn ba mục và fallback khi storage bị chặn. GLB trùng SHA-256, validator qua 10 xương, 6 vật liệu và hoạt ảnh 6 giây.
 - **P4 — IN PROGRESS:** QA được báo cáo cho head `68d0052`: Chromium SwiftShader 390×844 và 1440×844 qua render, Pause/Play, orbit và fallback, nhưng bật reduced motion sau khi mở trang vẫn để trạng thái animated và nút bật. Renderer hiện đồng bộ media preference từ event và RAF, có test Node cho event muộn, listener legacy, bật/tắt và WebGL không khả dụng. Chờ chạy lại Chromium/Safari và GPU vật lý trên bản sửa.
 - **P5 — NOT STARTED:** Draft PR refactor trên nhánh quy tắc #15. Chờ QA trình duyệt và duyệt phát hành V7. Chưa merge hoặc triển khai Cloudflare. KIOKU Bridge tiếp tục read-only.
+## KIOKU v2i verification — 13/12/2026
+
+- The tested KIOKU port was integrated into `kioku/v2i` from Draft PR #10’s V7 commit `f558ee5`.
+- Built 95 pages, including the existing seven URLs. Verified all three source CSVs, 44 pieces and all 30 owner crops. Both browser engines passed 1,034 scenarios. The V7 dragon model and runtime match the starting V7 commit.
+- Five named Codex seats completed the independent evaluation. See [cross-scores](../handoff/scores/summary.md) and [page review](../handoff/review/matrix.md).
+- Release stage is a draft PR into the V7 branch. The Cloudflare Pages skip prefix applies to the publication commit.
+
 
 ## Checkpoint xác minh: 16/11/2026 — KIOKU V6 / Shelf Echo
 - [x] GitHub riêng: `dangvanhoang2004ct/kioku-east-archive`; dự án website ở `kioku-v4/`.
@@ -169,3 +176,19 @@ Chỉ sửa repository Kioku. Không ghi đè mã, quy tắc, tài sản hoặc 
   - **Chuyển động**: Khung xương 10 đốt thẳng trục (`use_connect=False`, `roll=0`), 181 keyframes (30 Hz, `0.00s..6.00s`, `LINEAR`, đầu `RG_Bone_00_HEAD` cố định `0.0`, thân giữa dịch chuyển `[0.161, 0.0323, 0.1411, 0.0011]`, đuôi `[0.1173, 0.4669, 0.3161, 0.0008]`), khép kín chu kỳ 6 giây mượt mà tương đương chuẩn Codex V6.
   - **Kiểm thử sau chỉnh sửa cuối**: Blender 5.3.0 export (`19,882` vertices, `36,304` triangles, `1,135,444` bytes), `npm test`, `npm run build`, `npm run preview`, và Node WebGL mock (mobile `390px`, desktop `1440px`, Pause/Play, `prefers-reduced-motion`, fallback không WebGL) đều PASS.
   - **Chờ Codex/GPT & Chủ dự án**: Chưa merge `main`, chưa deploy Production. Còn chờ QA trình duyệt Safari/Chromium GPU thực tế và `gh auth login` để push nhánh.
+
+## 2026-12-15 — Preview trang chủ
+- Nền 621490b khớp HTML Production. Chạy npm run build rồi node directions/build.mjs từ kioku-v4 để tạo ../previews/{a,b,c}. A mở bằng Round-35, B chọn figure, C chọn anime. Giữ nguyên các trang con.
+- Chờ chọn phương án. Chưa merge hay đổi Production.
+
+## 2026-12-15 — Guardian + Spotlight
+- Đã chọn B với Round-35 của A ở đầu. Nhánh preview/guardian-spotlight dùng npm run build tại kioku-v4, xuất dist. Bộ tạo ba bản trước chỉ dùng ở commit 838ccc4.
+- Mặc định tối, tôn trọng lựa chọn sáng đã lưu. Trang chủ chuyển thủ công giữa Luffy, Ai và Bakugo. Màu, kiểu chữ, thẻ, nút và bộ lọc áp dụng toàn site.
+- Kiểm tra node scripts/verify-v2i-output.mjs và node tests/spotlight.mjs <đường dẫn tới playwright>. WebGL thật trên Chromium, kiểm tra dự phòng trên Chromium và WebKit. Chỉ Preview, chờ duyệt.
+
+## 2026-12-15 — Đã phát hành Guardian + Spotlight
+- Chủ dự án duyệt ced72db6. Production https://kioku-east-archive.pages.dev/ deployment 026a78b1-b6b8-434c-b599-7c2f71d48326, commit 42b91eb. Wrangler Pages deploy trực tiếp, chưa merge GitHub main. Bản trước da682eed-5ab2-438c-bd37-a64954b2e8e9.
+- Build và audit 95 trang đạt. 184 tệp khớp bản dựng Preview, bỏ noindex riêng Preview. Đã đối chiếu 95 HTML và 5 tài nguyên trên tên miền chính, bao gồm GLB Round-35.
+
+## 2026-12-16 — Đồng bộ main theo bản đã duyệt
+- Hợp nhất lịch sử main 9ff902b và Guardian + Spotlight 42b91eb. Giữ nguyên đầu vào build của Production 026a78b1. Không triển khai lại khi hợp nhất.

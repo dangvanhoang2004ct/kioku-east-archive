@@ -10,9 +10,11 @@ KIOKU is an independent English-language reference catalogue for Japanese anime 
 
 ## Source layout
 
-The seven HTML entry points live in `pages/`. The site header, footer and search dialog live in `components/`. The build resolves those includes and writes the existing public HTML routes at the root of `dist/`.
+The deployed Guardian + Spotlight build starts with the seven HTML files at the root of kioku-v4. The old flat pages/*.html templates are retained for reference only. Edit the shared shell in components/v2i-shell and the generated routes in pages/v2i-catalogue and pages/v2i-utilities.
 
-`data/` reads page templates for the build and handles browser storage for saved references and comparison. The collector interactions remain in `features/`.
+Run npm run build and node scripts/verify-v2i-output.mjs to check all 95 routes. The active build uses scripts/build.mjs and scripts/v2i-build.mjs. The older standalone preview does not represent the deployed catalogue.
+
+The collector interactions remain in `features/`.
 
 ## Build
 

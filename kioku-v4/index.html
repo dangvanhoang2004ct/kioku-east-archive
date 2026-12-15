@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>KIOKU — Anime Figure Catalogue | KIOKU</title>
+<meta name="description" content="Explore Japanese anime figure lines, collector tools, and practical condition guidance.">
+<link rel="icon" href="./brand/kioku-favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./assets/site.css">
+<link rel="stylesheet" href="./assets/dragon-stage.css">
+</head>
+<body class="home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+<div class="shell nav-inner">
+<a aria-label="KIOKU home" class="wordmark" href="./index.html">
+<img alt="KIOKU" src="./brand/kioku-lockup-light.svg" width="196" height="48">
+</a>
+<nav aria-label="Main navigation" class="nav-links" data-menu id="primary-nav">
+<a href="./collection.html">Collection</a>
+<a href="./finder.html">Figure Finder</a>
+<a href="./condition-guide.html">Condition Guide</a>
+<a href="./journal.html">Journal</a>
+<a href="./about.html">About</a>
+</nav>
+<div class="nav-right">
+<button aria-label="Search the reference catalogue" class="search-trigger" data-open-search type="button">
+<span>Search</span><kbd>/</kbd>
+</button>
+<a aria-label="View saved references" class="saved-shortcut" href="./collection.html?saved=1">
+<span>Saved</span>
+<span class="saved-count" data-saved-count>0</span>
+</a>
+<button aria-controls="primary-nav" aria-expanded="false" class="mobile-toggle" data-menu-toggle type="button">Menu</button>
+</div>
+</div>
+</header>
+<main id="main"><section class="hero hero--immersive" aria-label="KIOKU Guardian">
+  <div class="hero-stage" aria-label="KIOKU Round-35 Dual-Realm 3D dragon and wordmark">
+    <div class="hero-stage-ambient" aria-hidden="true"></div>
+    <div class="hero-dragon" role="img" aria-label="Interactive three-dimensional KIOKU guardian dragon in Water and Coral Flight realms" data-dragon-scene>
+      <img class="hero-dragon-fallback" data-dragon-fallback-img src="./assets/img/kioku-dragon-round35-water-fallback.webp" width="1280" height="720" alt="KIOKU Guardian Dragon in the Water Realm">
+      <img class="hero-dragon-wordmark" src="./assets/img/kioku-owner-wordmark-only.svg" width="680" height="266" alt="" aria-hidden="true">
+      <canvas id="kioku-dragon-canvas" tabindex="0" role="application" aria-label="Rotatable 3D KIOKU dragon. Drag or use arrow keys to rotate and explore different angles." data-dragon-canvas></canvas>
+    </div>
+    <div class="hero-dragon-hud" role="group" aria-label="3D Dragon Realm and Motion Controls">
+      <div class="hero-realm-group" role="group" aria-label="Select Dragon Realm">
+        <button class="hero-realm-btn is-active" type="button" data-realm-select="water" aria-pressed="false">Water</button>
+        <button class="hero-realm-btn" type="button" data-realm-select="coral" aria-pressed="false">Coral Flight</button>
+      </div>
+      <button class="hero-motion-toggle" type="button" data-dragon-motion-toggle aria-controls="kioku-dragon-canvas" aria-pressed="false" disabled>Motion unavailable</button>
+      <button class="hero-reset-btn" type="button" data-dragon-reset aria-controls="kioku-dragon-canvas">Reset view</button>
+      <span class="hero-realm-status" data-realm-status aria-live="polite">Water Realm · Underwater Guardian</span>
+    </div>
+    <a class="hero-scroll-cue" href="#home-intro-title">Discover KIOKU <span aria-hidden="true">↓</span></a>
+  </div>
+  <div class="hero-mobile-entry shell">
+    <a class="btn" href="#home-intro-title">Browse anime</a>
+  </div>
+</section>
+<!-- KIOKU_SPOTLIGHT -->
+<script type="module" src="./features/v2i-catalogue/spotlight.js"></script>
+<section class="kx-w kx-sec" aria-labelledby="home-intro-title">
+  <div class="anime-heading"><h1 id="home-intro-title">Browse by anime</h1>
+    <a href="./pieces.html">All pieces ↗</a></div>
+  <!-- KIOKU_ANIME_INDEX -->
+</section>
+</main>
+<footer class="site-footer">
+<div class="shell">
+<div class="footer-top">
+<div>
+<span class="tiny">KIOKU · INDEPENDENT FIGURE REFERENCE CATALOGUE</span><p>Japanese figure lines, remembered with care and documented with clarity.</p>
+</div>
+<nav class="footer-linksets" aria-label="Footer">
+<a href="./collection.html">Collection</a>
+<a href="./finder.html">Figure Finder</a>
+<a href="./condition-guide.html">Condition Guide</a>
+<a href="./journal.html">Journal</a>
+<a href="./about.html">About</a>
+</nav>
+</div>
+<div class="footer-bottom">
+<span>Independent figure catalogue</span>
+<span>© 2026 KIOKU</span>
+</div>
+</div>
+</footer>
+<dialog aria-label="Search the KIOKU reference catalogue" class="search-dialog" data-search-dialog>
+<div class="search-panel">
+<div class="search-panel-head">
+<strong>Search the catalogue</strong>
+<button aria-label="Close search" data-close-search type="button">Close</button>
+</div>
+<label class="visually-hidden" for="global-search">Search maker and figure lines</label>
+<input id="global-search" aria-label="Search maker and figure lines" autocomplete="off" data-global-search placeholder="Search maker, figure line or collection" type="search">
+<div aria-live="polite" class="global-results" data-search-results>
+</div>
+<p class="search-help">Search the catalogue</p>
+</div>
+</dialog>
+<script type="module" src="./features/shared/site.js"></script>
+<script defer src="./features/shared/dragon-round35.js"></script>
+</body>
+</html>
